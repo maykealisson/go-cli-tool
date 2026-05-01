@@ -1,6 +1,6 @@
 # Go Tool CLI 🚀
 
-Uma ferramenta de linha de comando (CLI) construída em Go para automatizar a atualização de pacotes do **Homebrew** e facilitar a execução de comandos remotos via **SSH**. Desenvolvida com foco em Clean Architecture e princípios SOLID.
+Uma ferramenta de linha de comando (CLI) construída em Go para automatizar a atualização de pacotes do **Homebrew** e facilitar a execução de comandos remotos via **SSH**.
 
 ## 🌟 Funcionalidades
 
@@ -20,12 +20,15 @@ Uma ferramenta de linha de comando (CLI) construída em Go para automatizar a at
 Certifique-se de que tem o [Go](https://go.dev/) instalado.
 
 ### 1. Build Local Rápido
+
 Compile o projeto para o seu sistema operacional local. Isso vai gerar um arquivo binário (neste exemplo, nomeado de `app`):
+
 ```bash
 go build -o app
 ```
 
 ### 2. Cross-Compilation (Múltiplas Plataformas)
+
 Você pode compilar o programa para outros sistemas operacionais:
 
 ```bash
@@ -55,7 +58,8 @@ SSH_HOST=192.168.1.100
 SSH_USER=root
 SSH_PORT=22
 ```
-> *Nota: O arquivo `.env` é lido de forma opcional. Se não for usar o SSH, ele não precisa existir.*
+
+> _Nota: O arquivo `.env` é lido de forma opcional. Se não for usar o SSH, ele não precisa existir._
 
 ---
 
@@ -64,6 +68,7 @@ SSH_PORT=22
 A CLI baseia-se na presença de **flags** para decidir qual módulo executar.
 
 ### Atualizador do Brew
+
 Se você invocar o app sem flags SSH, ele rodará a automação do Homebrew:
 
 ```bash
@@ -78,6 +83,7 @@ Se você invocar o app sem flags SSH, ele rodará a automação do Homebrew:
 ```
 
 ### Executor SSH
+
 Para executar tarefas remotas, adicione a flag `--ssh-cmd` indicando qual comando executar e a flag obrigatória `--ssh-password`. As credenciais de acesso (`HOST`, `USER`, `PORT`) devem estar no arquivo `.env`.
 
 ```bash
@@ -89,6 +95,7 @@ Para executar tarefas remotas, adicione a flag `--ssh-cmd` indicando qual comand
 ```
 
 ### Diversos
+
 ```bash
 # Para consultar a versão atual da CLI
 ./app --version
